@@ -2180,7 +2180,7 @@ function gaStart(){
  tag.onerror=()=>{gaActive=false};document.head.appendChild(tag);gaActive=true;
  window.gtag('js',new Date());window.gtag('config',GAID,{page_title:'ハルピの老後は不動産',allow_google_signals:false,allow_ad_personalization_signals:false});
 }
-function track(name,params={}){if(publicHost&&prefs.ga&&gaActive&&navigator.onLine!==false&&readLocal(PREFKEY)?.ga!==false)window.gtag('event',name,{send_to:GAID,game_name:'harupi_fudosan',game_version:'1.1.6',...params})}
+function track(name,params={}){try{if(publicHost&&prefs.ga&&gaActive&&navigator.onLine!==false&&readLocal(PREFKEY)?.ga!==false){window.gtag('event',name,{send_to:GAID,game_name:'harupi_fudosan',game_version:'1.1.6',...params});if(name==='level_start'&&!S?.end){try{if(location.protocol==='https:'&&location.hostname==='akrrx7-lgtm.github.io'&&!window['ga-disable-G-PD1WJ5QZM0'])window.gtag('event','els_game_play',{send_to:GAID,game_name:"ハルピの老後は不動産",game_id:"harupi_fudosan",game_category:"メインゲーム",play_action:params.level_name==='resume'?'resume':'start'})}catch(_){}}}}catch(_){}}
 let seconds=0;window.addEventListener('online',gaStart);
 setInterval(()=>{if(S&&!S.end&&!document.hidden&&++seconds%60===0)track('play_time',{play_seconds:60})},1000);
 function sparks(list){return list.map(([x,y],i)=>'<i class="spark" style="left:'+x+'%;top:'+y+'%;animation-delay:-'+(.37*i)+'s"></i>').join('')}
